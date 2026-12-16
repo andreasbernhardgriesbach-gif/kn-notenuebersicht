@@ -1,0 +1,52 @@
+import sys; sys.path.insert(0,'.')
+from pw import *
+S='shots/'
+p,b=start(); ctx,pg=login(b,'lp','Sim-Lehrperson-1!')
+msgs=[]; pg.on('pageerror',lambda e: msgs.append('PAGEERROR '+str(e)))
+pg.on('dialog', lambda d: (msgs.append('JSDIALOG '+d.message[:200]), d.accept()))
+pg.goto(B+'/kn/KN-Notenuebersicht.html'); pg.wait_for_timeout(1500)
+pg.fill('#inKz','GRIA'); pg.click('#bKzOk'); pg.wait_for_timeout(500)
+pg.click('#bDdOhne'); pg.wait_for_timeout(500)
+pg.click('#bMoodle'); pg.fill('#mKurs','2'); pg.click('#mLaden')
+pg.wait_for_function("document.querySelector('#mOk') && !document.querySelector('#mOk').disabled",timeout=40000)
+pg.fill('#mKlasse','SIM_HS26'); pg.click('#mOk'); pg.wait_for_timeout(1500)
+rows=[r.strip() for r in pg.eval_on_selector_all('#tabwrap tbody tr td:nth-child(3)','e=>e.map(x=>x.textContent)')]
+rolle={'Lea':'L1','Tim':'L2','Mia':'L3','Jan':'L4','Noah':'L5'}
+order=[rolle.get(v) for v in rows if v in rolle]; print('Reihenfolge', order)
+def neuer_kn(name,mx):
+    pg.click('#bKN'); pg.wait_for_timeout(300); pg.fill('#nkName',name); pg.check('#nkPkt'); pg.fill('#nkMax',str(mx)); pg.click('#nkOk'); pg.wait_for_timeout(600)
+def punkte(j,werte):
+    for i,r in enumerate(order):
+        el=pg.query_selector(f'input.pt[data-i="{i}"][data-j="{j}"]'); el.fill(str(werte[r])); el.press('Tab'); pg.wait_for_timeout(150)
+neuer_kn('KN 3: Papierprüfung Ventile',24)
+pg.click('input[data-bw="2"]'); pg.wait_for_timeout(500)
+pg.fill('#bwP6','20'); pg.check('#bwKnick'); pg.fill('#bwP4','12'); pg.screenshot(path=S+'03_knick_kn3.png'); pg.click('#bwOk'); pg.wait_for_timeout(600)
+print('nach bw', opendlg(pg))
+g=pg.query_selector('input.gwi[data-gw="2"]'); g.fill('2'); g.press('Tab'); pg.wait_for_timeout(400)
+punkte(2,{'L1':22,'L2':16,'L3':9,'L4':13,'L5':17})
+i5=order.index('L5'); pg.click(f'button[data-bo="{i5}"][data-boj="2"]'); pg.wait_for_timeout(400)
+pg.fill('#boP','2'); pg.fill('#boG','Zusatzauftrag Ventilinsel'); pg.click('#boOk'); pg.wait_for_timeout(500)
+neuer_kn('KN 4: Vortrag Druckluftaufbereitung',12)
+punkte(3,{'L1':11,'L2':9,'L3':6,'L4':10,'L5':8})
+pg.wait_for_timeout(800)
+print('DIALOGE', opendlg(pg))
+pg.screenshot(path=S+'04_tabelle_vier_kn.png',full_page=True)
+res={}
+for i,r in enumerate(order):
+    res[r]=[pg.inner_text(f'#nt{i}_{j}') for j in range(4)]
+tn=pg.eval_on_selector_all('#tabwrap tbody tr td.sum','e=>e.map(x=>x.textContent.trim())')
+for i,r in enumerate(order): print(r, res[r], 'Teilnote', tn[i] if i<len(tn) else '?')
+pg.click('#bZB'); pg.wait_for_timeout(600)
+pg.fill('#zbZiel','HKB_A_AUT'); pg.fill('#zbName','SIM_HS26'); pg.wait_for_timeout(400)
+print('ZBVOR', pg.inner_text('#zbVor')[:800])
+pg.screenshot(path=S+'05_csv_dialog.png',full_page=True)
+with pg.expect_download() as d: pg.click('#zbOk')
+fn=d.value.suggested_filename; d.value.save_as('out/'+fn); print('DATEI',fn); print(open('out/'+fn,encoding='utf-8-sig').read())
+pg.wait_for_timeout(600); print('DIALOGE', opendlg(pg))
+pg.click('#bCheck'); pg.wait_for_timeout(400); pg.fill('#ckKurs','2'); pg.click('#ckStart')
+pg.wait_for_function("document.querySelector('#ckFazit').textContent && !/Prüfe/.test(document.querySelector('#ckFazit').textContent)",timeout=60000)
+print('PRUEFEN'); print(pg.inner_text('#dlgCheck')); pg.screenshot(path=S+'11_pruefen.png',full_page=True)
+print('MIGRATION', pg.evaluate("()=>{const k={'TA26e \u00b7 HS26':{kn:[],lernende:[],log:[]}};const a=window.__kn.alteNamenUmbenennen(k,'TA26e \u00b7 HS26');return a+' | '+Object.keys(k).join(',')+' | '+k['TA26e_HS26'].log[0].art}"))
+print('VERSION', pg.inner_text('#ver'), '| Mittelpunkte auf der Seite:', pg.evaluate("()=>document.body.innerText.split('\u00b7').length-1"))
+print('\n'.join(msgs))
+b.close(); p.stop()

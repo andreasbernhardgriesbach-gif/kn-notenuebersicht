@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category"><category><text>$course$/top/Simulation Notenablauf (zählt nicht)/KN 1: Pneumatik Grundlagen</text></category></question>
+  <question type="multichoice">
+    <name><text>KN1-F1 Einheit Druck</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Welche Einheit hat der Druck im SI-System?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Pascal (Pa)</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Newton (N)</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Bar (bar)</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Joule (J)</p>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+  <question type="truefalse">
+    <name><text>KN1-F2 bar und Pascal</text></name>
+    <questiontext format="html"><text><![CDATA[<p>1 bar entspricht 100 000 Pa.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <answer fraction="100" format="moodle_auto_format"><text>true</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="moodle_auto_format"><text>false</text><feedback format="html"><text></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>KN1-F3 Wartungseinheit</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Was ist die Hauptaufgabe einer Wartungseinheit?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Druckluft filtern und den Druck regeln</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Druckluft erzeugen</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Den Zylinder direkt steuern</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Druckluft für längere Zeit speichern</p>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>KN1-F4 Einfachwirkender Zylinder</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Wie fährt ein einfachwirkender Zylinder in die Grundstellung zurück?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Durch eine Feder</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Durch Druckluft auf der Kolbenstangenseite</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Von Hand</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Durch ein 5/2-Wegeventil</p>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+  <question type="category"><category><text>$course$/top/Simulation Notenablauf (zählt nicht)/KN 2: Druck und Kraft</text></category></question>
+  <question type="numerical">
+    <name><text>KN2-F1 Kolbenkraft</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Ein Kolben hat eine Fläche von 10 cm². Der Druck beträgt 6 bar. Wie gross ist die Kolbenkraft in Newton (ohne Reibung)?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <answer fraction="100" format="moodle_auto_format"><text>600</text><feedback format="html"><text></text></feedback><tolerance>1</tolerance></answer>
+    <units><unit><multiplier>1</multiplier><unit_name>N</unit_name></unit></units>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+  </question>
+  <question type="multichoice">
+    <name><text>KN2-F2 Durchmesser verdoppelt</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Der Kolbendurchmesser wird verdoppelt, der Druck bleibt gleich. Wie ändert sich die Kraft?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Sie vervierfacht sich</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Sie verdoppelt sich</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Sie bleibt gleich</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Sie halbiert sich</p>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+  <question type="truefalse">
+    <name><text>KN2-F3 Einfahren</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Bei gleichem Druck ist die Kraft eines doppeltwirkenden Zylinders beim Einfahren kleiner als beim Ausfahren.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <answer fraction="100" format="moodle_auto_format"><text>true</text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="moodle_auto_format"><text>false</text><feedback format="html"><text></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>KN2-F4 5/2-Wegeventil</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Was bedeutet die Bezeichnung 5/2-Wegeventil?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html"><text><![CDATA[<p>5 Anschlüsse und 2 Schaltstellungen</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>5 Schaltstellungen und 2 Anschlüsse</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>5 bar Betriebsdruck und 2 Zylinder</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>5 Ventile für 2 Zylinder</p>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>KN2-F5 Geschwindigkeit</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Mit welchem Bauteil stellt man die Geschwindigkeit eines Zylinders ein?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Drosselrückschlagventil</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Schnellentlüftungsventil</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Wechselventil</p>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Zweidruckventil</p>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+</quiz>
