@@ -1,6 +1,6 @@
 <?php
 // Baut im Test-Moodle 5.3 die beiden Simulationskurse nach Drehbuch 15.12.2026 auf (GriA).
-// Alle Personen erfunden. Aufruf: php setup_sim.php /pfad/zur/Fragen.xml
+// Alle Personen erfunden. Aufruf: php setup_sim.php /pfad/zur/Fragen.xml, danach php setup_sim2.php
 define('CLI_SCRIPT', true);
 require(getenv('MOODLE_DIR') . '/config.php'); // MOODLE_DIR = Pfad zur Moodle-Installation
 require_once($CFG->libdir . '/testing/generator/lib.php');
@@ -78,57 +78,5 @@ $kn1 = make_quiz($gen, $quizgen, $uk, 'KN 1: Pneumatik Grundlagen (Simulation)',
 // KN 2 bewusst OHNE «Beschreibung im Kurs zeigen» (prüft die Korrektur aus v1.5)
 $kn2 = make_quiz($gen, $quizgen, $uk, 'KN 2: Druck und Kraft (Simulation)', '<p>Für die Note 6 sind 4 Punkte.</p>', 0, $kn2q, $byname);
 
-// Antworten laut Rollenkarten: richtig = Lösungsschlüssel, falsch = erste falsche Option
-$right = [
-    'KN1-F1 Einheit Druck' => 'Pascal (Pa)', 'KN1-F2 bar und Pascal' => 1,
-    'KN1-F3 Wartungseinheit' => 'Druckluft filtern und den Druck regeln', 'KN1-F4 Einfachwirkender Zylinder' => 'Durch eine Feder',
-    'KN2-F1 Kolbenkraft' => '600', 'KN2-F2 Durchmesser verdoppelt' => 'Sie vervierfacht sich', 'KN2-F3 Einfahren' => 1,
-    'KN2-F4 5/2-Wegeventil' => '5 Anschlüsse und 2 Schaltstellungen', 'KN2-F5 Geschwindigkeit' => 'Drosselrückschlagventil',
-];
-$wrong = [
-    'KN1-F1 Einheit Druck' => 'Newton (N)', 'KN1-F2 bar und Pascal' => 0,
-    'KN1-F3 Wartungseinheit' => 'Druckluft erzeugen', 'KN1-F4 Einfachwirkender Zylinder' => 'Von Hand',
-    'KN2-F1 Kolbenkraft' => '60', 'KN2-F2 Durchmesser verdoppelt' => 'Sie verdoppelt sich', 'KN2-F3 Einfahren' => 0,
-    'KN2-F4 5/2-Wegeventil' => '5 Schaltstellungen und 2 Anschlüsse', 'KN2-F5 Geschwindigkeit' => 'Wechselventil',
-];
-// Nummern der falschen Fragen je Rolle; null = KN nicht starten
-$cards = [
-    'L1' => [[], []], 'L2' => [[4], [2, 5]], 'L3' => [[2, 3, 4], [1, 2, 4, 5]],
-    'L4' => [[], null], 'L5' => [[3, 4], [5]],
-];
-$timestart = time() - 3600;
-foreach ($cards as $k => [$w1, $w2]) {
-    foreach ([[$kn1, $kn1q, $w1], [$kn2, $kn2q, $w2]] as [$quiz, $qn, $wr]) {
-        if ($wr === null) { continue; }
-        $attempt = $quizgen->create_attempt($quiz->id, $users[$k]->id);
-        $resp = [];
-        foreach ($qn as $i => $name) { $resp[$i + 1] = ['answer' => in_array($i + 1, $wr) ? $wrong[$name] : $right[$name]]; }
-        $quizgen->submit_responses($attempt->id, $resp, false, true);
-    }
-}
-
-// Zeugnisbuch: Kategorie HKB A wie 5525
-$cat = new grade_category(['courseid' => $zb->id, 'fullname' => 'HKB A'], false);
-$cat->aggregation = GRADE_AGGREGATE_WEIGHTED_MEAN;
-$cat->aggregateonlygraded = 1;
-$cat->insert();
-$ci = $cat->load_grade_item();
-$ci->grademin = 1; $ci->grademax = 6; $ci->update();
-foreach (['HKB_A_TGL' => 40, 'HKB_A_AUT' => 40, 'HKB_A_WZP' => 20] as $id => $w) {
-    $gi = new grade_item(['courseid' => $zb->id, 'itemtype' => 'manual', 'itemname' => $id, 'idnumber' => $id,
-        'categoryid' => $cat->id, 'grademin' => 1, 'grademax' => 6, 'gradetype' => GRADE_TYPE_VALUE,
-        'aggregationcoef' => $w], false);
-    $gi->insert();
-}
-
-// Ergebnis zur Kontrolle
-foreach ([$kn1, $kn2] as $quiz) {
-    $cm = get_coursemodule_from_instance('quiz', $quiz->id);
-    echo "{$quiz->name} cmid {$cm->id}: ";
-    foreach ($users as $k => $u) {
-        $g = $DB->get_field('quiz_grades', 'grade', ['quiz' => $quiz->id, 'userid' => $u->id]);
-        echo "$k=" . ($g === false ? '–' : round($g, 2)) . ' ';
-    }
-    echo "\n";
-}
+// Versuche und Zeugnisbuch-Kategorie legt setup_sim2.php an (quiz_attempt-API).
 echo "Übungskurs id {$uk->id}, Zeugnisbuch id {$zb->id}\n";
