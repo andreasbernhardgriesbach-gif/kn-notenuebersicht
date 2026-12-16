@@ -1,4 +1,4 @@
-# Prüfprotokoll KN-Notenübersicht v1.5 unter Moodle 5.3 (16.12.2026, GriA)
+# Prüfprotokoll KN-Notenübersicht v1.5 und v1.6 unter Moodle 5.3 (16.12.2026, GriA)
 
 **Ergebnis: Die ganze Kette läuft unter Moodle 5.3 ohne Anpassung. Alle Noten stimmen mit den Sollwerten aus dem Drehbuch überein.**
 
@@ -29,6 +29,7 @@
 5. CSV-Import ins Zeugnisbuch (Anleitung v11): `email` → E-Mail, `HKB_A_AUT` → `HKB_A_AUT`, `Feedback` → «Feedback for HKB_A_AUT». «Grade import success».
 6. Sicht der Lernenden (L4, L5): Note und Feedback sichtbar.
 7. Knopf «Prüfen» (Fassung 15.12.): Anmeldung, Notenexport (5 Personen, 3 Spalten), Punkte und Prozent, Kursseite, Gruppen, Browser, ein Tab: alles in Ordnung. Drei Hinweise, alle wegen der Testumgebung: Zielspalte nicht aus dem Kursnamen ableitbar (Testkurs heisst nicht «HKB A … | AUT»), Moodle-Sprache Englisch, keine Notendatei offen.
+8. **v1.6** (16.12.2026): ganze Kette wiederholt, alle Noten und Teilnoten gleich wie oben. Feedback mit «;» als Trenner und ohne doppelte Leerzeichen, Import erfolgreich. Alte Klassennamen mit Mittelpunkt werden weiterhin in «TA26e_HS26» umbenannt. html-validate: 70 Meldungen wie in v1.5, keine neuen; im Tool kein Mittelpunkt mehr.
 
 ## Befunde
 
