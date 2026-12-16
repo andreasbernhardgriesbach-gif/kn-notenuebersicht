@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'.')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); os.makedirs('shots', exist_ok=True); os.makedirs('out', exist_ok=True)
 from pw import *
 S='shots/'
 p,b=start(); ctx,pg=login(b,'lp','Sim-Lehrperson-1!')
@@ -35,7 +35,12 @@ res={}
 for i,r in enumerate(order):
     res[r]=[pg.inner_text(f'#nt{i}_{j}') for j in range(4)]
 tn=pg.eval_on_selector_all('#tabwrap tbody tr td.sum','e=>e.map(x=>x.textContent.trim())')
-for i,r in enumerate(order): print(r, res[r], 'Teilnote', tn[i] if i<len(tn) else '?')
+SOLL={'L1':(['6.0','6.0','6.0','5.6'],'5.92'),'L2':(['4.8','4.8','5.0','4.8'],'4.88'),'L3':(['2.3','2.3','3.3','3.5'],'2.94'),'L4':(['6.0','–','4.3','5.2'],'4.95'),'L5':(['3.5','6.0','5.8','4.3'],'5.08')}
+FEHLER=[]
+for i,r in enumerate(order):
+    t=tn[i] if i<len(tn) else '?'
+    print(r, res[r], 'Teilnote', t)
+    if (res[r],t)!=SOLL[r]: FEHLER.append(f'{r}: ist {res[r]} {t}, soll {SOLL[r]}')
 pg.click('#bZB'); pg.wait_for_timeout(600)
 pg.fill('#zbZiel','HKB_A_AUT'); pg.fill('#zbName','SIM_HS26'); pg.wait_for_timeout(400)
 print('ZBVOR', pg.inner_text('#zbVor')[:800])
@@ -50,3 +55,8 @@ print('MIGRATION', pg.evaluate("()=>{const k={'TA26e \u00b7 HS26':{kn:[],lernend
 print('VERSION', pg.inner_text('#ver'), '| Mittelpunkte auf der Seite:', pg.evaluate("()=>document.body.innerText.split('\u00b7').length-1"))
 print('\n'.join(msgs))
 b.close(); p.stop()
+csv=open('out/'+fn,encoding='utf-8-sig').read()
+if 'KN2 fehlt' not in csv or 'Zusatzauftrag Ventilinsel' not in csv: FEHLER.append('Feedback unvollständig')
+if '\u00b7' in csv: FEHLER.append('Mittelpunkt in der CSV')
+if FEHLER: print('FEHLER:', *FEHLER, sep='\n'); sys.exit(1)
+print('OK: alle Noten und Teilnoten = Sollwerte')

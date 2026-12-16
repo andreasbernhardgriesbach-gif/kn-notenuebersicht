@@ -1,0 +1,94 @@
+name: Simulation Moodle 5.3
+
+# Setzt bei jedem Lauf ein frisches Moodle 5.3 auf, baut die zwei Simulationskurse
+# mit fünf erfundenen Lernenden auf und spielt den ganzen Notenablauf durch:
+# Moodle-Test, KN-Notenübersicht, CSV, Import ins Zeugnisbuch, Sicht der Lernenden.
+# Der Lauf schlägt fehl, wenn eine Note von den Sollwerten abweicht.
+
+on:
+  push:
+    paths:
+      - KN-Notenuebersicht.html
+      - test/moodle53/**
+      - .github/workflows/moodle53.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1" # jeden Montag früh: merkt Moodle-Updates innerhalb 5.3
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: moodle
+          POSTGRES_PASSWORD: moodle
+          POSTGRES_DB: moodle
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U moodle" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      MOODLE_DIR: ${{ github.workspace }}/moodle
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pgsql, intl, gd, zip, soap, sodium, mbstring, xml, curl
+          ini-values: max_input_vars=5000, memory_limit=512M
+
+      - name: Moodle 5.3 holen
+        run: git clone --depth 1 -b MOODLE_503_STABLE https://github.com/moodle/moodle.git moodle
+
+      - name: Moodle installieren
+        run: |
+          mkdir -p "$RUNNER_TEMP/moodledata"
+          php moodle/admin/cli/install.php --non-interactive --agree-license --lang=en \
+            --wwwroot=http://localhost:8053 --dataroot="$RUNNER_TEMP/moodledata" \
+            --dbtype=pgsql --dbhost=localhost --dbport=5432 --dbname=moodle --dbuser=moodle --dbpass=moodle \
+            --fullname="Test-Moodle 5.3" --shortname=t53 \
+            --adminuser=admin --adminpass='Test-5.3-admin!' --adminemail=admin@example.ch
+          php moodle/admin/cli/cfg.php --name=noemailever --set=1
+          grep -h '^\$release' moodle/public/version.php moodle/version.php 2>/dev/null || true
+
+      - name: Tool in Moodle ablegen und Webserver starten
+        run: |
+          mkdir -p moodle/public/kn
+          cp KN-Notenuebersicht.html moodle/public/kn/
+          PHP_CLI_SERVER_WORKERS=4 nohup php -S localhost:8053 -t moodle/public > "$RUNNER_TEMP/web.log" 2>&1 &
+          sleep 3
+          curl -sf -o /dev/null http://localhost:8053/login/index.php && echo "Webserver läuft"
+
+      - name: Simulationskurse und Versuche anlegen
+        working-directory: test/moodle53
+        run: |
+          php setup_sim.php "$PWD/Fragen_Simulation_KN1_KN2_moodle.xml"
+          php setup_sim2.php
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Playwright
+        run: pip install playwright
+
+      - name: Tool durchspielen und mit Sollwerten vergleichen
+        working-directory: test/moodle53
+        run: python tool_durchlauf.py
+
+      - name: Import ins Zeugnisbuch und Sicht der Lernenden
+        working-directory: test/moodle53
+        run: python import_und_sicht.py
+
+      - name: Bilder und CSV aufbewahren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulation-moodle53
+          path: |
+            test/moodle53/shots
+            test/moodle53/out
+          retention-days: 14

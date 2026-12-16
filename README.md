@@ -21,7 +21,7 @@ Die Lehrperson holt die Punkte ihrer Kompetenznachweise (KN) aus dem eigenen Moo
 | `CHANGELOG.md` | Änderungen pro Version (dieselben Release Notes stehen klein in der Kurzanleitung des Tools) |
 | `docs/` | Prüfprotokolle |
 | `test/moodle53/` | Simulation des ganzen Notenablaufs in einem Test-Moodle 5.3 mit Sollwerten |
-| `.github/workflows/pruefen.yml` | Automatische Prüfung bei jeder Änderung |
+| `.github/workflows/` | Automatische Prüfung bei jeder Änderung und Simulation in Moodle 5.3 |
 
 ## Prüfen nach einem Moodle-Update
 
@@ -35,6 +35,8 @@ Bei jeder Änderung prüft GitHub:
 - Skript ohne Syntaxfehler,
 - kein Mittelpunkt im Tool,
 - Versionsnummer im Tool und im CHANGELOG stimmen überein.
+
+Zusätzlich setzt der Ablauf **«Simulation Moodle 5.3»** ein frisches Moodle 5.3 auf und spielt den ganzen Notenablauf mit fünf erfundenen Lernenden durch (siehe `test/moodle53/`). Er läuft bei jeder Änderung am Tool, jeden Montag früh (so fallen Moodle-Updates innerhalb von 5.3 auf) und von Hand über «Actions › Simulation Moodle 5.3 › Run workflow». Weicht eine Note von den Sollwerten ab, wird der Lauf rot. Bildschirmfotos und CSV liegen beim Lauf zum Herunterladen.
 
 ## Noch zu ergänzen
 
