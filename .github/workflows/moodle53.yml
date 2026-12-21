@@ -2,7 +2,7 @@ name: Simulation Moodle 5.3
 
 # Setzt bei jedem Lauf ein frisches Moodle 5.3 auf, baut die zwei Simulationskurse
 # mit fünf erfundenen Lernenden auf und spielt den ganzen Notenablauf durch:
-# Moodle-Test, KN-Notenübersicht, CSV, Import ins Zeugnisbuch, Sicht der Lernenden.
+# Moodle-Test, KN-Notenübersicht, Vergleichen und Schreiben ins Zeugnisbuch, Sicht der Lernenden.
 # Der Lauf schlägt fehl, wenn eine Note von den Sollwerten abweicht.
 
 on:
@@ -79,9 +79,9 @@ jobs:
         working-directory: test/moodle53
         run: python tool_durchlauf.py
 
-      - name: Import ins Zeugnisbuch und Sicht der Lernenden
+      - name: Zeugnisbuch und Sicht der Lernenden
         working-directory: test/moodle53
-        run: python import_und_sicht.py
+        run: python sicht_lernende.py
 
       - name: Bilder und CSV aufbewahren
         if: always()

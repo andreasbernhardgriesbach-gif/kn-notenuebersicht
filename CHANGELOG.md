@@ -2,9 +2,12 @@
 
 ## 1.7 (21.12.2026, Experiment)
 
-- Trockenlauf im Dialog «CSV fürs Zeugnisbuch»: liest im Zeugnisbuch Note und Feedback der Zielspalte und zeigt pro Person «bleibt gleich», «wird geändert», «wird neu eingetragen» oder «nicht im Zeugnisbuch». Schreibt nichts.
+- Neu «Ins Zeugnisbuch» (ersetzt «CSV fürs Zeugnisbuch»): 1. Vergleichen liest Note und Feedback der Zielspalte im Zeugnisbuch und zeigt pro Person «bleibt gleich», «wird geändert», «wird neu eingetragen» oder «nicht im Zeugnisbuch». 2. Nach Eintippen des Klassennamens schreibt das Tool Teilnote und Feedback über den Moodle-Import «Aus Tabellenkalkulation einfügen». 3. Danach liest es nochmals und kontrolliert jede Zeile; jede Person kommt ins Protokoll.
+- Sicherungen: nur die gewählte Zielspalte und ihr Feedback, nie «Neuer Bewertungsaspekt», nur Lernende der Klasse, die im Zeugnisbuch eingeschrieben sind, nie eine Note löschen; Abbruch, wenn sich seit dem Vergleich etwas geändert hat; klare Meldung bei gewechselter Rolle oder fehlendem Recht.
+- Die CSV gibt es weiterhin als Reserve («Nur CSV herunterladen»). Die Hinweise zum Import von Hand sind entfernt.
 - Fehler behoben: Beim Umbenennen eines KN fiel sein Gewicht auf ×1 zurück.
-- Nur für die Simulationskurse 5534 und 5535 gedacht. v1.6 bleibt die Fassung für den Unterricht.
+- Neu automatische Tests in `test/unit/` (14 Tests mit nachgebautem Moodle). Die Simulation Moodle 5.3 schreibt jetzt über das Tool ins Zeugnisbuch.
+- Nur für die Simulationskurse 5534 und 5535. Im Unterricht bleibt v1.6.
 
 ## 1.6 (16.12.2026)
 

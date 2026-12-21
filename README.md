@@ -2,13 +2,14 @@
 
 Freiwilliges Hilfsmittel für Lehrpersonen der BFSU Uster (Berufskunde Automatiker/in EFZ, Futuremem). Autor: Andreas Griesbach (GriA). Entwickelt mit KI-Unterstützung (Claude), fachlich entworfen und getestet von der Lehrperson. Ohne Gewähr.
 
-Die Lehrperson holt die Punkte ihrer Kompetenznachweise (KN) aus dem eigenen Moodle-Übungskurs, ergänzt KN ohne Moodle (Papierprüfung, Vortrag), rechnet Noten und Teilnote und erstellt eine CSV-Datei für den Import ins Zeugnisbuch.
+Die Lehrperson holt die Punkte ihrer Kompetenznachweise (KN) aus dem eigenen Moodle-Übungskurs, ergänzt KN ohne Moodle (Papierprüfung, Vortrag), rechnet Noten und Teilnote und schreibt die Teilnote mit Feedback ins Zeugnisbuch (Reserve: CSV-Datei).
 
-**Aktuelle Version: 1.6 (16.12.2026)**, siehe [CHANGELOG.md](CHANGELOG.md).
+**Im Unterricht: Version 1.6 (16.12.2026).** In Arbeit: **1.7 Experiment** (Branch `experiment-schreiben`, nur Simulationskurse). Siehe [CHANGELOG.md](CHANGELOG.md).
 
 ## Grundsätze
 
-- Liest Moodle nur (Bewertungsexport, Gruppen, Kursseite). Schreibt nie in Moodle.
+- Liest Moodle (Bewertungsexport, Gruppen, Kursseite).
+- Ab 1.7 schreibt es auf Knopfdruck ins Zeugnisbuch, und nur dorthin: nur die gewählte Zielspalte mit ihrem Feedback und nur Lernende der gewählten Klasse. Der Ablauf ist Vergleichen (liest nur), Klassennamen eintippen, Schreiben über den Moodle-Import «Aus Tabellenkalkulation einfügen», Gegenkontrolle, Protokoll. Das Tool löscht nie eine Note und legt nie eine Spalte an. Es arbeitet mit der Anmeldung der Lehrperson, kann also nur, was sie auch von Hand darf.
 - Eine einzige HTML-Datei ohne Fremdbibliotheken, kein Moodle-Plugin. Sie liegt als Datei im Moodle-Kurs und läuft unter derselben Adresse wie Moodle.
 - Speichert nichts im Browser ausser dem Kürzel. Die Noten liegen in einer Notendatei (JSON) auf dem OneDrive der Lehrperson (nur Chrome/Edge).
 - In diesem Repository liegen **keine Noten und keine echten Namen**, nur das Tool und erfundene Testdaten.
@@ -20,6 +21,7 @@ Die Lehrperson holt die Punkte ihrer Kompetenznachweise (KN) aus dem eigenen Moo
 | `KN-Notenuebersicht.html` | Das Tool, so wie es in Moodle liegt |
 | `CHANGELOG.md` | Änderungen pro Version (dieselben Release Notes stehen klein in der Kurzanleitung des Tools) |
 | `docs/` | Prüfprotokolle |
+| `test/unit/` | Automatische Tests mit nachgebautem Moodle (Node, jsdom), u. a. alle Sicherungen beim Schreiben |
 | `test/moodle53/` | Simulation des ganzen Notenablaufs in einem Test-Moodle 5.3 mit Sollwerten |
 | `.github/workflows/` | Automatische Prüfung bei jeder Änderung und Simulation in Moodle 5.3 |
 
@@ -33,6 +35,7 @@ Die Lehrperson holt die Punkte ihrer Kompetenznachweise (KN) aus dem eigenen Moo
 Bei jeder Änderung prüft GitHub:
 - gültiges HTML (html-validate, bekannte Stilregeln ausgenommen),
 - Skript ohne Syntaxfehler,
+- automatische Tests in `test/unit/` (Rechnen, Feedback, Umbenennen, Vergleichen, Schreiben mit allen Sicherungen),
 - kein Mittelpunkt im Tool,
 - Versionsnummer im Tool und im CHANGELOG stimmen überein.
 
@@ -41,4 +44,3 @@ Zusätzlich setzt der Ablauf **«Simulation Moodle 5.3»** ein frisches Moodle 5
 ## Noch zu ergänzen
 
 - Grundfassung `KN-Notenuebersicht.html` (ohne BFSU-Design) und Bauschritt `bau_bfsu.py`: Laut Kopfzeile des Tools wird die Moodle-Datei daraus erzeugt. Version 1.6 wurde direkt in der gebauten Datei geändert.
-- Die automatischen Tests (Node + jsdom, 20 Tests), damit GitHub sie bei jeder Änderung laufen lässt.

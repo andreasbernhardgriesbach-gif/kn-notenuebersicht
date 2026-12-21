@@ -17,6 +17,11 @@ jobs:
       - name: Skript ohne Syntaxfehler
         run: |
           node -e "const s=require('fs').readFileSync('KN-Notenuebersicht.html','utf8');new Function(s.split('<script>')[1].split('</script>')[0]);console.log('ok')"
+      - name: Automatische Tests (Node, jsdom, nachgebautes Moodle)
+        working-directory: test/unit
+        run: |
+          npm install --no-audit --no-fund
+          npm test
       - name: Kein Mittelpunkt
         run: |
           if grep -n $'·' KN-Notenuebersicht.html; then echo "Mittelpunkt gefunden"; exit 1; fi
