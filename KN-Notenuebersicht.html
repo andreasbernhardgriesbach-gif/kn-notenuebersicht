@@ -536,7 +536,7 @@
         border-top: 1px solid var(--line);
         padding-top: 8px;
       }
-      .zbtr h4 {
+      .zbtr h3 {
         margin: 0 0 4px;
         font-size: 15px;
       }
@@ -781,7 +781,7 @@
       dialog::backdrop {
         background: rgba(0, 0, 0, 0.5);
       }
-      dialog h3 {
+      dialog h2 {
         margin: 0 0 6px;
       }
       dialog textarea {
@@ -1195,7 +1195,7 @@ details,
 
     <!-- Dialoge: Kürzel, Notendatei, Zwischenstände, Moodle, Bewertung, Bonus, eigener KN, CSV, Prüfen, Widersprüche -->
     <dialog id="dlgKz">
-      <h3>Dein Kürzel</h3>
+      <h2>Dein Kürzel</h2>
       <p class="hint">Z. B. GriA. Steht im Protokoll und im Dateinamen.</p>
       <div class="row">
         <input type="text" id="inKz" maxlength="12" autocomplete="off" /><span class="grow"></span
@@ -1204,7 +1204,7 @@ details,
     </dialog>
 
     <dialog id="dlgDatei">
-      <h3>Wo sind deine Noten?</h3>
+      <h2>Wo sind deine Noten?</h2>
       <p class="hint">
         In deiner <b>Notendatei</b>, gespeichert im <b>OneDrive</b>-Ordner. Jede Änderung wird sofort
         hineingeschrieben; OneDrive bewahrt frühere Versionen auf (Rechtsklick › Versionsverlauf).
@@ -1221,7 +1221,7 @@ details,
     </dialog>
 
     <dialog id="dlgZ">
-      <h3>Zwischenstände</h3>
+      <h2>Zwischenstände</h2>
       <p class="hint">Vor dem Zurückholen wird der jetzige Stand gesichert.</p>
       <div class="liste" id="zListe"></div>
       <div class="row">
@@ -1231,7 +1231,7 @@ details,
     </dialog>
 
     <dialog id="dlgMoodle">
-      <h3>Noten aus Moodle lesen</h3>
+      <h2>Noten aus Moodle lesen</h2>
       <p class="hint">
         Nur lesen. Punkte → Note = 1 + 5 × Punkte ÷ Punkte für 6. Bei abweichenden Noten fragt das Tool nach;
         gesperrte KN bleiben.
@@ -1262,7 +1262,7 @@ details,
     </dialog>
 
     <dialog id="dlgBw">
-      <h3 id="bwTitel">Bewertung mit Punkten</h3>
+      <h2 id="bwTitel">Bewertung mit Punkten</h2>
       <p class="hint">Zu schwierig? «Punkte für Note 6» senken oder «mit Knick» die 4 früher setzen.</p>
       <div class="bwg">
         <label for="bwMax">Maximale Punktzahl</label
@@ -1281,7 +1281,7 @@ details,
     </dialog>
 
     <dialog id="dlgBo">
-      <h3 id="boTitel">Bonuspunkte</h3>
+      <h2 id="boTitel">Bonuspunkte</h2>
       <p class="hint" id="boHint">Zählt zu den Punkten dieses KN, Note höchstens 6. Grund ist Pflicht.</p>
       <div class="bwg">
         <label for="boP" id="boPL">Bonuspunkte</label
@@ -1303,7 +1303,7 @@ details,
     </dialog>
 
     <dialog id="dlgNeuKN">
-      <h3>Eigener KN</h3>
+      <h2>Eigener KN</h2>
       <p class="hint">Für Leistungen ohne Moodle-Test, z. B. Vortrag, Projekt, mündliche Prüfung.</p>
       <div class="bwg">
         <label for="nkName">Name</label
@@ -1320,7 +1320,7 @@ details,
     </dialog>
 
     <dialog id="dlgZB" aria-labelledby="zbH">
-      <h3 id="zbH">Ins Zeugnisbuch</h3>
+      <h2 id="zbH">Ins Zeugnisbuch</h2>
       <p class="hint">
         Schreibt nur die Zielspalte und nur Lernende dieser Klasse. Zuerst vergleichen, dann schreiben.
       </p>
@@ -1355,13 +1355,13 @@ details,
       </datalist>
       <div id="zbVor" class="hint" role="status"></div>
       <section class="zbtr" aria-labelledby="zbTrH">
-        <h4 id="zbTrH">1. Vergleichen</h4>
+        <h3 id="zbTrH">1. Vergleichen</h3>
         <p class="hint">Liest nur. Zeigt pro Person, was sich im Zeugnisbuch ändern würde.</p>
         <button id="zbTr">Vergleichen</button>
         <div id="zbTrOut" aria-live="polite"></div>
       </section>
       <section class="zbtr" id="zbSchrTeil" aria-labelledby="zbSchrH" hidden>
-        <h4 id="zbSchrH">2. Schreiben</h4>
+        <h3 id="zbSchrH">2. Schreiben</h3>
         <p class="hint" id="zbSchrInfo"></p>
         <div class="row">
           <label for="zbBest">Zum Bestätigen den Klassennamen eintippen</label
@@ -1382,7 +1382,7 @@ details,
     </dialog>
 
     <dialog id="dlgCheck">
-      <h3>Verbindung prüfen</h3>
+      <h2>Verbindung prüfen</h2>
       <p class="hint">
         Liest nur. Prüft Moodle, Notendatei und Browser. Nach jedem Moodle-Update einmal laufen lassen.
       </p>
@@ -1401,7 +1401,7 @@ details,
     </dialog>
 
     <dialog id="dlgKonf">
-      <h3 id="konfTitel">Zusammenführen – Widersprüche</h3>
+      <h2 id="konfTitel">Zusammenführen – Widersprüche</h2>
       <p class="hint" id="konfInfo"></p>
       <div class="liste" id="konfListe"></div>
       <div class="row">
