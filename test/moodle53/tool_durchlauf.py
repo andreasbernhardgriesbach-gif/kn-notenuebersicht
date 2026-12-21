@@ -4,6 +4,8 @@ S='shots/'
 p,b=start(); ctx,pg=login(b,'lp','Sim-Lehrperson-1!')
 msgs=[]; pg.on('pageerror',lambda e: msgs.append('PAGEERROR '+str(e)))
 pg.on('dialog', lambda d: (msgs.append('JSDIALOG '+d.message[:200]), d.accept()))
+# Aufzeichnung aller Abrufe des Tools (für die Fehlersuche bei einem Abbruch)
+netz=[]; pg.on('response', lambda r: netz.append(f"{r.status} {r.request.method} {r.url}" + (f" <- {r.request.redirected_from.url}" if r.request.redirected_from else "")))
 for u in ['/course/view.php?id=2','/grade/report/grader/index.php?id=2','/grade/export/txt/index.php?id=2','/group/overview.php?id=2','/mod/quiz/index.php?id=2']:
     pg.goto(B+u, timeout=180000)
 pg.goto(B+'/kn/KN-Notenuebersicht.html'); pg.wait_for_timeout(1500)
@@ -14,6 +16,7 @@ try:
     pg.wait_for_function("document.querySelector('#mOk') && !document.querySelector('#mOk').disabled",timeout=180000)
 except Exception:
     print('STATUS beim Abbruch:', pg.inner_text('#mStatus')); pg.screenshot(path=S+'00_fehler_aus_moodle_lesen.png',full_page=True)
+    print('ABRUFE:', *[x for x in netz if '/kn/' not in x][-25:], sep='\n  ')
     print('\n'.join(msgs)); raise
 pg.fill('#mKlasse','SIM_HS26'); pg.click('#mOk'); pg.wait_for_timeout(1500)
 rows=[r.strip() for r in pg.eval_on_selector_all('#tabwrap tbody tr td:nth-child(3)','e=>e.map(x=>x.textContent)')]
