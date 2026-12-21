@@ -2,6 +2,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); 
 from pw import *
 S='shots/'
 p,b=start(); ctx,pg=login(b,'lp','Sim-Lehrperson-1!')
+print('NACH ANMELDUNG:', pg.url, '| angemeldet' if pg.query_selector('#user-menu-toggle, .usermenu .userbutton') else '| NICHT angemeldet: ' + pg.inner_text('body')[:300].replace('\n', ' '))
 msgs=[]; pg.on('pageerror',lambda e: msgs.append('PAGEERROR '+str(e)))
 pg.on('dialog', lambda d: (msgs.append('JSDIALOG '+d.message[:200]), d.accept()))
 # Aufzeichnung aller Abrufe des Tools (für die Fehlersuche bei einem Abbruch)
@@ -16,7 +17,7 @@ try:
     pg.wait_for_function("document.querySelector('#mOk') && !document.querySelector('#mOk').disabled",timeout=180000)
 except Exception:
     print('STATUS beim Abbruch:', pg.inner_text('#mStatus')); pg.screenshot(path=S+'00_fehler_aus_moodle_lesen.png',full_page=True)
-    print('ABRUFE:', *[x for x in netz if '/kn/' not in x][-25:], sep='\n  ')
+    print('ABRUFE mit Anmeldung oder Umleitung:', *[x for x in netz if 'login' in x or x.startswith(('30', '4', '5'))], sep='\n  ')
     print('\n'.join(msgs)); raise
 pg.fill('#mKlasse','SIM_HS26'); pg.click('#mOk'); pg.wait_for_timeout(1500)
 rows=[r.strip() for r in pg.eval_on_selector_all('#tabwrap tbody tr td:nth-child(3)','e=>e.map(x=>x.textContent)')]
