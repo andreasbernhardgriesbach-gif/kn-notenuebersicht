@@ -5,8 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Andreas Griesbach (GriA)" />
-    <title>KN-Notenübersicht v1.6</title>
-    <meta name="version" content="1.6 (2026-12-16)" />
+    <title>KN-Notenübersicht v1.7 Experiment</title>
+    <meta name="version" content="1.7 (2026-12-21)" />
     <style>
       /* Darstellung: helle/dunkle Farben als Variablen (:root, [data-theme=dark]),
          dann Kopf, Leiste, Tabelle, Dialoge. Die BFSU-Fassung ergänzt am Ende
@@ -529,6 +529,39 @@
       }
       .warnt {
         color: var(--red);
+        font-weight: 700;
+      }
+      .zbtr {
+        margin-top: 14px;
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .zbtr h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .zbtr table {
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 8px;
+        width: 100%;
+      }
+      .zbtr th,
+      .zbtr td {
+        border-bottom: 1px solid var(--line);
+        padding: 4px 6px;
+        text-align: left;
+      }
+      .zbtr caption {
+        text-align: left;
+        font-weight: 700;
+        padding-bottom: 4px;
+      }
+      .zbtr td.w-gleich {
+        color: var(--mute);
+      }
+      .zbtr td.w-aendert {
+        color: var(--vio);
         font-weight: 700;
       }
       #zbVor {
@@ -1058,7 +1091,7 @@ details,
       <div class="marke"><img src="data:image/png;base64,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" alt="BFSU Berufsfachschule Uster – Wirtschaft und Technik" /></div>
       <div class="who">Kürzel <b id="wer">–</b><button id="bWer">wechseln</button></div>
       <div class="kopf">
-      <span class="ver" id="ver">Version 1.6, 16.12.2026, GriA</span>
+      <span class="ver" id="ver">Version 1.7 Experiment, 21.12.2026, GriA</span>
       <h1>KN-Notenübersicht <span id="htitel"></span></h1>
       <div class="sub">KN aus Moodle holen, Teilnote rechnen, CSV fürs Zeugnisbuch</div>
       </div>
@@ -1149,12 +1182,14 @@ details,
             im Kurs angezeigt wird; Feedback nennt fehlende KN (z. B. «KN2 fehlt»); Feedback nennt den
             Bonusgrund.<br><b>Neu in v1.6</b> (16.12.2026): kein Mittelpunkt mehr in Anzeige und Feedback
             (Trenner im Feedback neu «;»); KN-Namen ohne doppelte Leerzeichen im Feedback; unter Moodle 5.3
-            geprüft.</small
+            geprüft.<br><b>Neu in v1.7</b> (21.12.2026, Experiment): im CSV-Dialog «Trockenlauf» vergleicht mit
+            dem Zeugnisbuch und zeigt pro Person, was ein Import ändern würde (liest nur); Umbenennen eines KN
+            behält sein Gewicht.</small
           >
         </p>
       </details>
     </main>
-    <footer>GriA, Stand 16.12.2026</footer>
+    <footer>GriA, Stand 21.12.2026</footer>
 
     <!-- Dialoge: Kürzel, Notendatei, Zwischenstände, Moodle, Bewertung, Bonus, eigener KN, CSV, Prüfen, Widersprüche -->
     <dialog id="dlgKz">
@@ -1319,6 +1354,19 @@ details,
         <b>Feedback: Zielspalte</b> zuordnen, nie «Neuer Bewertungsaspekt».
       </p>
       <div id="zbVor" class="hint" role="status"></div>
+      <section class="zbtr" aria-labelledby="zbTrH">
+        <h4 id="zbTrH">Trockenlauf: mit dem Zeugnisbuch vergleichen</h4>
+        <p class="hint">Liest nur. Zeigt pro Person, was ein Import im Zeugnisbuch ändern würde.</p>
+        <div class="row">
+          <label for="zbKurs">Kurs-ID Zeugnisbuch</label
+          ><input type="text" id="zbKurs" inputmode="numeric" autocomplete="off" style="width: 90px" /><button
+            id="zbTr"
+          >
+            Vergleichen
+          </button>
+        </div>
+        <div id="zbTrOut" aria-live="polite"></div>
+      </section>
       <div class="row">
         <span class="grow"></span><button id="zbAbbr">Abbrechen</button
         ><button id="zbOk" class="pri">Importdatei herunterladen</button>
@@ -1357,7 +1405,7 @@ details,
 
     <script>
       /* =====================================================================
-       * KN-Notenübersicht, Version 1.6, 16.12.2026, Autor: Andreas Griesbach (GriA), BFSU Uster
+       * KN-Notenübersicht, Version 1.7, 21.12.2026, Autor: Andreas Griesbach (GriA), BFSU Uster
        * Entwickelt mit KI-Unterstützung (Claude), fachlich entworfen und
        * getestet von der Lehrperson. Freiwilliges Hilfsmittel ohne Gewähr.
        * ---------------------------------------------------------------------
@@ -1483,7 +1531,7 @@ details,
                 ":" +
                 ("0" + d.getMinutes()).slice(-2);
         }
-        var KN_VERSION = "1.6";
+        var KN_VERSION = "1.7";
         /** Text für HTML entschärfen (verhindert eingeschleusten Code). */
         function esc(s) {
           return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -3166,6 +3214,10 @@ details,
             k.punkte[neu] = k.punkte[alt];
             delete k.punkte[alt];
           }
+          if (k.gew && k.gew[alt] != null) {
+            k.gew[neu] = k.gew[alt];
+            delete k.gew[alt];
+          }
           k.log.forEach(function (e2) {
             if (e2.kn === alt) e2.kn = neu;
           });
@@ -4640,6 +4692,8 @@ details,
           var k = S.klassen[$("#zbKlasse").value] || { kn: [] };
           $("#zbZiel").value = k.zbZiel || zielAusKurs(k.kursName);
           $("#zbName").value = k.zbName || $("#zbKlasse").value;
+          $("#zbKurs").value = k.zbKurs || "";
+          $("#zbTrOut").textContent = "";
           $("#zbDef").checked = false;
           $("#zbFb").checked = k.zbFb !== false;
           $("#zbFbKn").checked = k.zbFbKn !== false;
@@ -4717,6 +4771,190 @@ details,
           save();
           $("#dlgZB").close();
           status("Importdatei " + zbDateiname(kl, ziel) + " erstellt: " + p.mit.length + " Teilnoten");
+        });
+
+        /* ---------- Trockenlauf Zeugnisbuch (liest nur, schreibt nichts) ---------- */
+        /** Zahl aus dem Moodle-Export («-» oder leer = keine Note). */
+        function zbZahl(v) {
+          v = String(v == null ? "" : v).trim().replace(",", ".");
+          if (!v || v === "-") return null;
+          var x = Number(v);
+          return isFinite(x) ? x : null;
+        }
+        /** Feedback ohne den Teil «Stand …», um echte Änderungen von reinen Datumsänderungen zu trennen. */
+        function zbFbKern(t) {
+          return String(t || "")
+            .replace(/;?\s*Stand \d{2}\.\d{2}\.\d{4}( vorläufig| definitiv)?\s*$/, "")
+            .trim();
+        }
+        /** Liest im Zeugnisbuch die heutigen Werte der Zielspalte (Note und Feedback) über den Notenexport. */
+        async function zbIstHolen(id, ziel) {
+          var t = await hole("/grade/export/txt/index.php?id=" + id);
+          if (/gradesneedregrading/.test(t)) {
+            await hole("/grade/report/grader/index.php?id=" + id);
+            t = await hole("/grade/export/txt/index.php?id=" + id);
+          }
+          var d = new DOMParser().parseFromString(t, "text/html");
+          var f = [].slice.call(d.querySelectorAll("form")).filter(function (x) {
+            return /grade\/export\/txt\/export\.php/.test(x.getAttribute("action") || "");
+          })[0];
+          if (!f) {
+            var c = await hole("/course/view.php?id=" + id);
+            if (/Zur normalen Rolle|Return to my normal role/.test(c))
+              throw new Error(
+                "Du bist im Zeugnisbuch in einer anderen Rolle (z. B. LernendeR). Dort oben rechts «Zur normalen Rolle» wählen.",
+              );
+            throw new Error(
+              "Kein Zugriff auf den Notenexport im Zeugnisbuch " + id + " (Lehrperson im Kurs? Recht «Bewertungen exportieren»?).",
+            );
+          }
+          var fd = new FormData(f);
+          fd.set("separator", "semicolon");
+          fd.set("display[real]", "1");
+          fd.set("display[percentage]", "0");
+          fd.set("display[letter]", "0");
+          fd.set("export_feedback", "1");
+          var rows = csvParse((await hole(f.getAttribute("action"), { method: "POST", body: fd })).replace(/^\uFEFF/, ""), ";");
+          var kopf = rows[0] || [],
+            ie = -1,
+            in_ = -1,
+            ifb = -1;
+          kopf.forEach(function (h, i) {
+            h = String(h).trim();
+            if (ie < 0 && /^(E-Mail-Adresse|Email address|E-Mail)$/i.test(h)) ie = i;
+            if (h.indexOf(ziel + " (") === 0) {
+              if (/\((Punkte|Real|Echt)\)$/.test(h)) in_ = i;
+              else if (/\((Rückmeldung|Feedback)\)$/.test(h)) ifb = i;
+            }
+          });
+          if (ie < 0) throw new Error("Im Export des Zeugnisbuchs fehlt die Spalte E-Mail-Adresse.");
+          if (in_ < 0) throw new Error("Die Zielspalte " + ziel + " gibt es im Zeugnisbuch " + id + " nicht.");
+          var z = {};
+          rows.slice(1).forEach(function (r) {
+            var m = String(r[ie] || "").trim().toLowerCase();
+            if (m) z[m] = { name: (r[0] || "") + " " + (r[1] || ""), note: zbZahl(r[in_]), fb: ifb >= 0 ? r[ifb] || "" : null };
+          });
+          return { zeilen: z, mitFb: ifb >= 0 };
+        }
+        /** Vergleicht die Teilnoten einer Klasse mit dem Zeugnisbuch. Liefert eine Zeile pro Person. */
+        function zbVergleich(name, ziel, ist, o) {
+          var k = S.klassen[name],
+            p = zbPruef(name, ziel),
+            res = [],
+            eigene = {};
+          o = zbOpt(k, o);
+          p.mit.forEach(function (r) {
+            var m = r.email.toLowerCase(),
+              a = ist.zeilen[m],
+              neuFb = o.fb ? fbText(r.l, k, o) : null,
+              w,
+              wf = "–";
+            eigene[m] = 1;
+            if (!a) w = "fehlt";
+            else if (a.note == null) w = "neu";
+            else w = Math.abs(a.note - Number(r.wert)) < 0.005 ? "gleich" : "ändert";
+            if (a && o.fb && ist.mitFb) {
+              if (!a.fb) wf = "neu";
+              else if (a.fb === neuFb) wf = "gleich";
+              else wf = zbFbKern(a.fb) === zbFbKern(neuFb) ? "nur Datum" : "ändert";
+            } else if (a && o.fb) wf = "nicht lesbar";
+            res.push({ l: r.l, alt: a ? a.note : null, neu: r.wert, wirkung: w, fb: wf });
+          });
+          p.ohneNote.concat(p.ohneMail).forEach(function (l) {
+            var a = ist.zeilen[String(l.email || "").trim().toLowerCase()];
+            if (a) eigene[String(l.email).trim().toLowerCase()] = 1;
+            res.push({ l: l, alt: a ? a.note : null, neu: null, wirkung: "bleibt", fb: "–" });
+          });
+          var andere = Object.keys(ist.zeilen).filter(function (m) {
+            return !eigene[m];
+          }).length;
+          return { zeilen: res, andere: andere };
+        }
+        /** Zeigt das Ergebnis des Trockenlaufs als Tabelle. */
+        function zbTrZeigen(v, id, ziel) {
+          var zahl = function (x) {
+              return x == null ? "leer" : Number(x).toFixed(2);
+            },
+            n = { gleich: 0, "ändert": 0, neu: 0, fehlt: 0, bleibt: 0 };
+          v.zeilen.forEach(function (r) {
+            n[r.wirkung]++;
+          });
+          var txt = {
+            gleich: "bleibt gleich",
+            "ändert": "wird geändert",
+            neu: "wird neu eingetragen",
+            fehlt: "nicht im Zeugnisbuch, Import überspringt",
+            bleibt: "keine Teilnote, bleibt wie es ist",
+          };
+          var h =
+            "<p>" +
+            n["ändert"] +
+            " ändern, " +
+            n.neu +
+            " neu, " +
+            n.gleich +
+            " gleich" +
+            (n.fehlt ? ', <span class="warnt">' + n.fehlt + " nicht im Zeugnisbuch</span>" : "") +
+            ". " +
+            (v.andere ? v.andere + " weitere Personen im Zeugnisbuch gehören nicht zu dieser Klasse und bleiben unberührt. " : "") +
+            "Es wurde nichts geschrieben.</p>";
+          h +=
+            '<table><caption>Zeugnisbuch ' +
+            esc(id) +
+            ", Spalte " +
+            esc(ziel) +
+            '</caption><thead><tr><th scope="col">Person</th><th scope="col">Heute</th><th scope="col">Neu</th><th scope="col">Feedback</th><th scope="col">Wirkung</th></tr></thead><tbody>';
+          v.zeilen.forEach(function (r) {
+            h +=
+              "<tr><td>" +
+              esc(pname(r.l)) +
+              "</td><td>" +
+              zahl(r.alt) +
+              "</td><td>" +
+              (r.neu == null ? "–" : esc(r.neu)) +
+              "</td><td>" +
+              esc(r.fb) +
+              '</td><td class="' +
+              (r.wirkung === "gleich" ? "w-gleich" : r.wirkung === "ändert" ? "w-aendert" : r.wirkung === "fehlt" ? "warnt" : "") +
+              '">' +
+              txt[r.wirkung] +
+              "</td></tr>";
+          });
+          return h + "</tbody></table>";
+        }
+        $("#zbTr").addEventListener("click", async function () {
+          var name = $("#zbKlasse").value,
+            ziel = $("#zbZiel").value.trim().toUpperCase(),
+            id = $("#zbKurs").value.trim(),
+            k = S.klassen[name],
+            out = $("#zbTrOut");
+          if (!k) return;
+          if (!/^\d+$/.test(id)) {
+            out.innerHTML = '<p class="warnt">Bitte die Zahl hinter «id=» aus der Adresse des Zeugnisbuchs eingeben.</p>';
+            return;
+          }
+          if (!zbZielOk(ziel)) {
+            out.innerHTML = '<p class="warnt">Zielspalte prüfen: Form wie HKB_A_AUT.</p>';
+            return;
+          }
+          if (String(k.kursId || "") === id) {
+            out.innerHTML = '<p class="warnt">Das ist der Kurs, aus dem die Noten kommen. Bitte die Kurs-ID des Zeugnisbuchs eingeben.</p>';
+            return;
+          }
+          out.textContent = "Lese das Zeugnisbuch …";
+          this.disabled = true;
+          try {
+            var ist = await zbIstHolen(id, ziel),
+              v = zbVergleich(name, ziel, ist, zbDialogOpt());
+            out.innerHTML = zbTrZeigen(v, id, ziel);
+            k.zbKurs = id;
+            log(k, name, null, ziel, "", v.zeilen.length + " Personen verglichen", "Trockenlauf Zeugnisbuch " + id + " (nur gelesen)");
+            save();
+          } catch (e) {
+            out.innerHTML = '<p class="warnt">' + esc(e.message) + "</p>";
+          } finally {
+            this.disabled = false;
+          }
         });
 
         /** Excel-Spaltenbuchstabe aus einer Nummer (1 → A, 27 → AA). */
@@ -5446,6 +5684,8 @@ details,
           zbCsv: zbCsv,
           zbPruef: zbPruef,
           zbDateiname: zbDateiname,
+          zbIstHolen: zbIstHolen,
+          zbVergleich: zbVergleich,
           S: function () {
             return S;
           },

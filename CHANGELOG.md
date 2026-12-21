@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.7 (21.12.2026, Experiment)
+
+- Trockenlauf im Dialog «CSV fürs Zeugnisbuch»: liest im Zeugnisbuch Note und Feedback der Zielspalte und zeigt pro Person «bleibt gleich», «wird geändert», «wird neu eingetragen» oder «nicht im Zeugnisbuch». Schreibt nichts.
+- Fehler behoben: Beim Umbenennen eines KN fiel sein Gewicht auf ×1 zurück.
+- Nur für die Simulationskurse 5534 und 5535 gedacht. v1.6 bleibt die Fassung für den Unterricht.
+
 ## 1.6 (16.12.2026)
 
 - Kein Mittelpunkt mehr in Anzeige, Feedback und Code. Trenner im Feedback neu «;», z. B. «KN1 6.0; KN2 fehlt; Stand 16.12.2026 vorläufig».
