@@ -36,3 +36,22 @@ test("IDs eindeutig", () => {
 test("kein Mittelpunkt im Tool", () => {
   assert.ok(!HTML.includes("\u00b7"));
 });
+
+test("Kurzanleitung: Release Notes einheitlich «Neu in X.Y» und die aktuelle Version ist dabei", () => {
+  const version = /var KN_VERSION = "([\d.]+)"/.exec(HTML)[1];
+  const kurz = doc.querySelector("details").textContent;
+  assert.ok(!/Neu in v\d/.test(kurz), "ohne «v» vor der Nummer");
+  assert.match(kurz, new RegExp("Neu in " + version.replace(".", "\\.") + " "));
+  assert.match(doc.querySelector("#ver").textContent, new RegExp("Version " + version.replace(".", "\\.") + ","));
+  assert.match(doc.title, new RegExp(version.replace(".", "\\.")));
+});
+
+test("Kurzanleitung nennt nur Knöpfe, die es gibt", () => {
+  const knoepfe = [...doc.querySelectorAll("button")].map((b) => b.textContent.replace(/\s+/g, " ").trim());
+  for (const b of doc.querySelector("details").querySelectorAll("b")) {
+    const t = b.textContent.trim();
+    if (/^(Prüfen|Ins Zeugnisbuch|Aus Moodle lesen|\+ KN|Excel|Zwischenstände)$/.test(t))
+      assert.ok(knoepfe.includes(t), "Knopf fehlt: " + t);
+  }
+  assert.ok(!/Verbindung prüfen<\/b>/.test(HTML.split("<summary>Kurzanleitung</summary>")[1].split("</details>")[0]));
+});
