@@ -5072,6 +5072,10 @@ details,
           });
           return h + "</tbody></table>";
         }
+        /** «1 Teilnote» oder «3 Teilnoten». */
+        function zbAnz(n) {
+          return n + (n === 1 ? " Teilnote" : " Teilnoten");
+        }
         /** Stand des letzten Vergleichs; nur damit darf geschrieben werden. Jede Eingabe im Dialog löscht ihn. */
         var ZB = null;
         /** Liest die Eingaben des Dialogs und prüft sie. Liefert null und zeigt den Fehler, wenn etwas fehlt. */
@@ -5128,9 +5132,7 @@ details,
             if (zs.length) {
               ZB = { name: e.name, ziel: e.ziel, id: e.id, o: e.o, finger: zbFinger(zs), anzahl: zs.length };
               $("#zbSchrInfo").textContent =
-                zs.length +
-                " Teilnote" +
-                (zs.length === 1 ? "" : "n") +
+                zbAnz(zs.length) +
                 (v.mitFb ? " mit Feedback" : "") +
                 " in " +
                 e.ziel +
@@ -5165,7 +5167,7 @@ details,
               throw new Error(
                 "Seit dem Vergleich hat sich etwas geändert (hier oder im Zeugnisbuch). Bitte nochmals «Vergleichen». Es wurde nichts geschrieben.",
               );
-            out.textContent = "Schreibe " + zs.length + " Teilnoten ins Zeugnisbuch …";
+            out.textContent = "Schreibe " + zbAnz(zs.length) + " ins Zeugnisbuch …";
             await zbSchreiben(st.id, st.ziel, zs, v1.mitFb);
             out.textContent = "Kontrolliere …";
             var v2 = zbVergleich(st.name, st.ziel, await zbIstHolen(st.id, st.ziel), st.o),
@@ -5200,8 +5202,8 @@ details,
                   })
                   .join(", ") +
                 ". Ist die Spalte gesperrt? Bitte im Zeugnisbuch nachsehen.</p>"
-              : "<p><b>" + zs.length + " Teilnoten geschrieben und kontrolliert.</b> Im Protokoll eingetragen.</p>";
-            status(zs.length + " Teilnoten ins Zeugnisbuch geschrieben" + (falsch.length ? ", " + falsch.length + " Abweichungen" : ""));
+              : "<p><b>" + zbAnz(zs.length) + " geschrieben und kontrolliert.</b> Im Protokoll eingetragen.</p>";
+            status(zbAnz(zs.length) + " ins Zeugnisbuch geschrieben" + (falsch.length ? ", " + falsch.length + " Abweichungen" : ""));
             ZB = null;
             $("#zbBest").value = "";
           } catch (err) {

@@ -304,6 +304,7 @@ test("Vergleichen liest nur und zeigt neu, gleich, fehlt und andere Klassen", as
   assert.equal(m.posts.filter((p) => p.pfad.includes("import")).length, 0, "Vergleichen darf nichts importieren");
   assert.equal(t.$("#zbSchrTeil").hidden, false);
   assert.match(t.$("#zbSchreib").textContent, /1 schreiben/);
+  assert.match(t.$("#zbSchrInfo").textContent, /^1 Teilnote mit Feedback/);
 });
 
 test("Vergleichen meldet gewechselte Rolle, falsche Spalte und Übungskurs statt Zeugnisbuch", async () => {
