@@ -1,6 +1,6 @@
 # Änderungen
 
-## 1.7 (21.12.2026, Experiment)
+## 2.0 (21.12.2026, Simulation)
 
 - Neu «Ins Zeugnisbuch» (ersetzt «CSV fürs Zeugnisbuch»): 1. Vergleichen liest Note und Feedback der Zielspalte im Zeugnisbuch und zeigt pro Person «bleibt gleich», «wird geändert», «wird neu eingetragen» oder «nicht im Zeugnisbuch». 2. Nach Eintippen des Klassennamens schreibt das Tool Teilnote und Feedback über den Moodle-Import «Aus Tabellenkalkulation einfügen». 3. Danach liest es nochmals und kontrolliert jede Zeile; jede Person kommt ins Protokoll.
 - Sicherungen: nur die gewählte Zielspalte und ihr Feedback, nie «Neuer Bewertungsaspekt», nur Lernende der Klasse, die im Zeugnisbuch eingeschrieben sind, nie eine Note löschen; Abbruch, wenn sich seit dem Vergleich etwas geändert hat; klare Meldung bei gewechselter Rolle oder fehlendem Recht.
@@ -9,7 +9,7 @@
 - Neu automatische Tests in `test/unit/` (23 Tests: nachgebautes Moodle für Vergleichen und Schreiben, Struktur der Seite, Ansicht «Meine Noten»).
 - Überschriften der Dialoge eine Stufe höher (H2, Abschnitte H3), damit keine Stufe übersprungen wird. Die Simulation Moodle 5.3 schreibt jetzt über das Tool ins Zeugnisbuch.
 - Neu `zeugnisbuch/Meine-Noten.html`: Ansicht für Lernende im Zeugnisbuch mit HKB-Note, Teilnoten, Gewichtung, Feedback und Stand; Lehrpersonen wählen eine Person zur Kontrolle. Liest nur.
-- Nur für die Simulationskurse 5534 und 5535. Im Unterricht bleibt v1.6.
+- Vorerst nur in den Simulationskursen 5534 und 5535 (Branch `experiment-schreiben`). Im Unterricht bleibt 1.6.
 
 ## 1.6 (16.12.2026)
 

@@ -4,12 +4,12 @@ Freiwilliges Hilfsmittel für Lehrpersonen der BFSU Uster (Berufskunde Automatik
 
 Die Lehrperson holt die Punkte ihrer Kompetenznachweise (KN) aus dem eigenen Moodle-Übungskurs, ergänzt KN ohne Moodle (Papierprüfung, Vortrag), rechnet Noten und Teilnote und schreibt die Teilnote mit Feedback ins Zeugnisbuch (Reserve: CSV-Datei).
 
-**Im Unterricht: Version 1.6 (16.12.2026).** In Arbeit: **1.7 Experiment** (Branch `experiment-schreiben`, nur Simulationskurse). Siehe [CHANGELOG.md](CHANGELOG.md).
+**Im Unterricht: Version 1.6 (16.12.2026).** In Arbeit: **2.0** (Branch `experiment-schreiben`, nur Simulationskurse 5534 und 5535). Siehe [CHANGELOG.md](CHANGELOG.md).
 
 ## Grundsätze
 
 - Liest Moodle (Bewertungsexport, Gruppen, Kursseite).
-- Ab 1.7 schreibt es auf Knopfdruck ins Zeugnisbuch, und nur dorthin: nur die gewählte Zielspalte mit ihrem Feedback und nur Lernende der gewählten Klasse. Der Ablauf ist Vergleichen (liest nur), Klassennamen eintippen, Schreiben über den Moodle-Import «Aus Tabellenkalkulation einfügen», Gegenkontrolle, Protokoll. Das Tool löscht nie eine Note und legt nie eine Spalte an. Es arbeitet mit der Anmeldung der Lehrperson, kann also nur, was sie auch von Hand darf.
+- Ab 2.0 schreibt es auf Knopfdruck ins Zeugnisbuch, und nur dorthin: nur die gewählte Zielspalte mit ihrem Feedback und nur Lernende der gewählten Klasse. Der Ablauf ist Vergleichen (liest nur), Klassennamen eintippen, Schreiben über den Moodle-Import «Aus Tabellenkalkulation einfügen», Gegenkontrolle, Protokoll. Das Tool löscht nie eine Note und legt nie eine Spalte an. Es arbeitet mit der Anmeldung der Lehrperson, kann also nur, was sie auch von Hand darf.
 - Eine einzige HTML-Datei ohne Fremdbibliotheken, kein Moodle-Plugin. Sie liegt als Datei im Moodle-Kurs und läuft unter derselben Adresse wie Moodle.
 - Speichert nichts im Browser ausser dem Kürzel. Die Noten liegen in einer Notendatei (JSON) auf dem OneDrive der Lehrperson (nur Chrome/Edge).
 - In diesem Repository liegen **keine Noten und keine echten Namen**, nur das Tool und erfundene Testdaten.
