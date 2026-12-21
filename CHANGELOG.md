@@ -7,6 +7,7 @@
 - Die CSV gibt es weiterhin als Reserve («Nur CSV herunterladen»). Die Hinweise zum Import von Hand sind entfernt.
 - Fehler behoben: Beim Umbenennen eines KN fiel sein Gewicht auf ×1 zurück.
 - Neu automatische Tests in `test/unit/` (25 Tests: nachgebautes Moodle für Vergleichen und Schreiben, Struktur der Seite, Ansicht «Meine Noten»).
+- Knopf «Schreiben» wird nach dem Schreiben weiss mit grünem Rand und heisst «✓ Geschrieben»; während des Schreibens «Schreibe …».
 - Kurzanleitung: Release Notes einheitlich «Neu in 1.5 / 1.6 / 2.0», Knopf heisst «Prüfen» (nicht «Verbindung prüfen»).
 - Überschriften der Dialoge eine Stufe höher (H2, Abschnitte H3), damit keine Stufe übersprungen wird. Die Simulation Moodle 5.3 schreibt jetzt über das Tool ins Zeugnisbuch.
 - Neu `zeugnisbuch/Meine-Noten.html`: Ansicht für Lernende im Zeugnisbuch mit HKB-Note, Teilnoten, Gewichtung, Feedback und Stand; Lehrpersonen wählen eine Person zur Kontrolle. Liest nur.

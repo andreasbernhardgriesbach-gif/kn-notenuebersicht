@@ -1003,6 +1003,16 @@ button.pri:hover {
   background: #005f84;
   border-color: #005f84;
 }
+/* Knopf «Schreiben» nach erfolgreichem Schreiben: weiss mit grünem Rand, nicht mehr klickbar */
+#zbSchreib.erledigt,
+#zbSchreib.erledigt:disabled {
+  background: #fff;
+  color: var(--gr);
+  border: 2px solid var(--gr);
+  opacity: 1;
+  cursor: default;
+  font-weight: 700;
+}
 #bMoodle::after,
 #bZB::after {
   content: "  →";
@@ -1185,7 +1195,7 @@ details,
             (Trenner im Feedback neu «;»); KN-Namen ohne doppelte Leerzeichen im Feedback; unter Moodle 5.3
             geprüft.<br><b>Neu in 2.0</b> (21.12.2026, Simulation): «Ins Zeugnisbuch» vergleicht zuerst und zeigt pro
             Person, was sich ändert; nach Eintippen des Klassennamens schreibt das Tool Teilnote und Feedback
-            selbst ins Zeugnisbuch und kontrolliert danach; die CSV gibt es weiterhin als Reserve; Umbenennen
+            selbst ins Zeugnisbuch und kontrolliert danach, der Knopf zeigt dann «✓ Geschrieben»; die CSV gibt es weiterhin als Reserve; Umbenennen
             eines KN behält sein Gewicht.</small
           >
         </p>
@@ -5106,6 +5116,8 @@ details,
           $("#zbSchrTeil").hidden = true;
           $("#zbBest").value = "";
           $("#zbSchreib").disabled = true;
+          $("#zbSchreib").classList.remove("erledigt");
+          $("#zbSchreib").classList.add("pri");
           $("#zbSchrOut").textContent = "";
         }
         ["#zbKlasse", "#zbZiel", "#zbKurs", "#zbFb", "#zbFbKn", "#zbDef"].forEach(function (x) {
@@ -5159,6 +5171,7 @@ details,
           if (!st || $("#zbBest").value.trim() !== st.name) return;
           var k = S.klassen[st.name];
           knopf.disabled = $("#zbTr").disabled = true;
+          knopf.textContent = "Schreibe …";
           out.textContent = "Vergleiche nochmals …";
           try {
             var v1 = zbVergleich(st.name, st.ziel, await zbIstHolen(st.id, st.ziel), st.o),
@@ -5204,10 +5217,15 @@ details,
                 ". Ist die Spalte gesperrt? Bitte im Zeugnisbuch nachsehen.</p>"
               : "<p><b>" + zbAnz(zs.length) + " geschrieben und kontrolliert.</b> Im Protokoll eingetragen.</p>";
             status(zbAnz(zs.length) + " ins Zeugnisbuch geschrieben" + (falsch.length ? ", " + falsch.length + " Abweichungen" : ""));
+            // Sichtbar machen, dass geschrieben wurde: Knopf weiss mit Haken
+            knopf.classList.remove("pri");
+            knopf.classList.add("erledigt");
+            knopf.textContent = falsch.length ? "Geschrieben, bitte prüfen" : "✓ Geschrieben";
             ZB = null;
             $("#zbBest").value = "";
           } catch (err) {
             out.innerHTML = '<p class="warnt">' + esc(err.message) + "</p>";
+            knopf.textContent = st.anzahl + " schreiben";
           } finally {
             $("#zbTr").disabled = false;
             knopf.disabled = !ZB || $("#zbBest").value.trim() !== (ZB && ZB.name);

@@ -337,6 +337,11 @@ test("Schreiben: nur eigene Klasse, nur Zielspalte mit Feedback, danach kontroll
   await vergleiche(t);
   await schreibe(t);
   assert.match(t.$("#zbSchrOut").textContent, /2 Teilnoten geschrieben und kontrolliert/);
+  // Knopf zeigt, dass geschrieben wurde
+  assert.equal(t.$("#zbSchreib").textContent, "✓ Geschrieben");
+  assert.ok(t.$("#zbSchreib").classList.contains("erledigt"));
+  assert.ok(!t.$("#zbSchreib").classList.contains("pri"));
+  assert.equal(t.$("#zbSchreib").disabled, true);
   // gesendete Daten
   const s1 = m.posts.find((p) => p.daten.userdata);
   const zeilen = s1.daten.userdata.trim().split("\n");
@@ -382,6 +387,7 @@ test("Schreiben bricht ab, wenn sich das Zeugnisbuch seit dem Vergleich geänder
   m.setze("lea@example.ch", "HKB_A_AUT", 2.5, "von Hand");
   await schreibe(t);
   assert.match(t.$("#zbSchrOut").textContent, /hat sich etwas geändert/);
+  assert.ok(!t.$("#zbSchreib").classList.contains("erledigt"), "bei Fehler nicht als geschrieben markiert");
   assert.equal(m.posts.filter((p) => p.daten.userdata).length, 0, "nichts gesendet");
   assert.equal(m.wert("lea@example.ch", "HKB_A_AUT").note, 2.5);
 });
@@ -434,4 +440,5 @@ test("Zweiter Vergleich nach dem Schreiben: nichts mehr zu schreiben", async () 
   await vergleiche(t);
   assert.match(t.$("#zbTrOut").textContent, /Nichts zu schreiben/);
   assert.equal(t.$("#zbSchrTeil").hidden, true);
+  assert.ok(!t.$("#zbSchreib").classList.contains("erledigt"), "neuer Vergleich setzt den Knopf zurück");
 });
