@@ -19,6 +19,7 @@ Die Lehrperson holt die Punkte ihrer Kompetenznachweise (KN) aus dem eigenen Moo
 | Pfad | Was |
 | --- | --- |
 | `KN-Notenuebersicht.html` | Das Tool, so wie es in Moodle liegt |
+| `zeugnisbuch/Meine-Noten.html` | Ansicht «Meine Noten» für Lernende im Zeugnisbuch (liest nur den eigenen Nutzerbericht), im Look des Entwurfs vom 12.12.2026 |
 | `CHANGELOG.md` | Änderungen pro Version (dieselben Release Notes stehen klein in der Kurzanleitung des Tools) |
 | `docs/` | Prüfprotokolle |
 | `test/unit/` | Automatische Tests mit nachgebautem Moodle (Node, jsdom), u. a. alle Sicherungen beim Schreiben |

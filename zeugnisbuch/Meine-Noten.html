@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meine Noten im Zeugnisbuch</title>
+    <meta name="version" content="1.0 (2026-12-21)" />
+    <style>
+      /* Farben und Schrift wie im Entwurf «Zeugnisbuch – Vorschlag Ansichten» (12.12.2026) */
+      :root {
+        --blau: #009ee0;
+        --blau-dunkel: #00739f;
+        --blau-hell: #e6f5fc;
+        --rot: #c8102e;
+        --orange: #9a4d00;
+        --text: #15171c;
+        --grau: #565b64;
+        --linie: #dcdcd5;
+        --flaeche: #f4f4f4;
+      }
+      body {
+        margin: 0;
+        background: var(--flaeche);
+        color: var(--text);
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      header {
+        background: #fff;
+        border-bottom: 2px solid var(--blau);
+        padding: 16px 28px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px 28px;
+      }
+      .marke {
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        color: var(--blau-dunkel);
+        margin: 0 0 10px;
+      }
+      .plakette {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: #000;
+        color: #fff;
+        padding: 3px 8px;
+        font-weight: 800;
+      }
+      .kurs {
+        margin-left: 10px;
+        font-size: 12px;
+        color: var(--grau);
+      }
+      h1 {
+        margin: 8px 0 2px;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .unter {
+        margin: 0;
+        font-size: 14px;
+        color: var(--grau);
+      }
+      .zahlen {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .zahlen li {
+        background: var(--flaeche);
+        border-top: 3px solid var(--blau);
+        padding: 10px 14px;
+        min-width: 120px;
+      }
+      .zahlen b {
+        display: block;
+        font-size: 30px;
+        line-height: 1;
+      }
+      .zahlen span {
+        font-size: 11px;
+        color: #444;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .zahlen li.rot {
+        border-top-color: var(--rot);
+      }
+      .zahlen li.rot b {
+        color: var(--rot);
+      }
+      .zahlen li.orange {
+        border-top-color: #b35900;
+      }
+      .zahlen li.orange b {
+        color: var(--orange);
+      }
+      main {
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        max-width: 1200px;
+      }
+      .hinweis {
+        margin: 0;
+        background: var(--blau-hell);
+        border-left: 4px solid var(--blau);
+        padding: 12px 16px;
+        font-size: 15px;
+      }
+      .fehler {
+        border-left-color: var(--rot);
+        background: #fdecef;
+      }
+      .tabelle {
+        background: #fff;
+        border: 1px solid var(--linie);
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      caption {
+        text-align: left;
+        padding: 12px 14px 0;
+        font-weight: 700;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--linie);
+        text-align: left;
+        vertical-align: top;
+      }
+      thead th {
+        font-size: 11px;
+        color: var(--grau);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        border-bottom: 2px solid var(--linie);
+      }
+      tbody th {
+        font-weight: 600;
+      }
+      .zahl {
+        text-align: right;
+        white-space: nowrap;
+      }
+      td.note {
+        font-weight: 800;
+        font-size: 17px;
+      }
+      tr.offen th,
+      tr.offen td {
+        color: #6b6f76;
+      }
+      tfoot th,
+      tfoot td {
+        background: var(--blau-hell);
+        border-bottom: none;
+        font-weight: 700;
+      }
+      tfoot td.note {
+        font-size: 19px;
+      }
+      .knapp {
+        color: var(--rot);
+      }
+      .klein {
+        margin: 0;
+        font-size: 13px;
+        color: var(--grau);
+      }
+      .lp {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+      select {
+        font: inherit;
+        padding: 4px 6px;
+      }
+      @media print {
+        .lp {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="marke">BFSU Berufsfachschule Uster</p>
+        <span class="plakette" id="plakette">Zeugnisbuch</span><span class="kurs" id="kursname"></span>
+        <h1 id="titel">Meine Noten</h1>
+        <p class="unter">Teilnoten, Gewichtung und HKB-Note</p>
+      </div>
+      <ul class="zahlen" id="zahlen"></ul>
+    </header>
+    <main>
+      <div class="lp" id="lp" hidden>
+        <label for="person">Ansicht für</label><select id="person"></select>
+        <span class="klein">Nur Lehrpersonen sehen diese Auswahl.</span>
+      </div>
+      <p class="hinweis" id="status" role="status">Lade deine Noten …</p>
+      <div class="tabelle" id="tabelle" hidden></div>
+      <p class="klein" id="fuss"></p>
+    </main>
+    <script>
+      /*
+       * Meine Noten im Zeugnisbuch, Version 1.0, 21.12.2026, Autor: Andreas Griesbach (GriA), BFSU Uster
+       * Entwickelt mit KI-Unterstützung (Claude). Freiwilliges Hilfsmittel ohne Gewähr.
+       * ---------------------------------------------------------------------
+       * ZWECK
+       *   Zeigt Lernenden ihre Noten im Zeugnisbuch übersichtlich: Teilnoten pro
+       *   Bewertungsaspekt mit Gewichtung und Feedback, darunter die HKB-Note.
+       *
+       * GRUNDSÄTZE
+       *   - Liest nur. Quelle ist der Moodle-Bericht «Nutzerbericht» des Kurses
+       *     (dieselben Daten wie «Meine Noten»). Lernende sehen dabei, wie in
+       *     Moodle, nur ihre eigenen Noten.
+       *   - Lehrpersonen bekommen eine Auswahl, um die Ansicht einer Person zu
+       *     prüfen (Moodle erlaubt ihnen das ohnehin).
+       *   - Speichert nichts und schickt nichts weg.
+       *
+       * EINSTELLUNGEN IM ZEUGNISBUCH (Bewertungen › Einstellungen › Nutzerbericht)
+       *   «Feedback» und «Bewertung» auf «Sichtbar machen».
+       *
+       * AUFRUF
+       *   Die Datei liegt im Zeugnisbuch. Die Kurs-ID steht in KURS oder in
+       *   der Adresse als ?kurs=5535.
+       */
+      (function () {
+        "use strict";
+        /** Kurs-ID des Zeugnisbuchs (Simulation). Kann mit ?kurs= überschrieben werden. */
+        var KURS = "5535";
+        /** Gewichte und Namen der Bewertungsaspekte. Moodle zeigt Lernenden nur die berechnete Gewichtung. */
+        var ASPEKTE = {
+          AUT: { name: "Automation", gewicht: 40 },
+          TGL: { name: "Technische Grundlagen", gewicht: 40 },
+          WZP: { name: "", gewicht: 20 },
+        };
+        /** Unter dieser HKB-Note steht «knapp» (wie im Entwurf). */
+        var KNAPP = 4.25;
+
+        var $ = function (s) {
+          return document.querySelector(s);
+        };
+        /** Text für HTML entschärfen. */
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        /** Zahl aus Moodle («4.95», «4,95», «-»). */
+        function zahl(t) {
+          var m = /(\d+[.,]\d+|\d+)/.exec(String(t || ""));
+          return m ? Number(m[1].replace(",", ".")) : null;
+        }
+        /** Kurs-ID aus der Adresse oder Vorgabe. */
+        function kursId() {
+          var m = /[?&]kurs=(\d+)/.exec(location.search);
+          return m ? m[1] : KURS;
+        }
+        /** Lädt eine Moodle-Seite mit der Anmeldung der Person; erkennt die Anmeldeseite. */
+        async function hole(u) {
+          var r = await fetch(u, { credentials: "same-origin" });
+          var t = await r.text();
+          if ((r.redirected && /\/login\//.test(r.url)) || /name="logintoken"/.test(t))
+            throw new Error("Bitte zuerst in Moodle anmelden und diese Seite neu laden.");
+          return new DOMParser().parseFromString(t, "text/html");
+        }
+
+        /**
+         * Liest den Nutzerbericht. Liefert { name, kurs, aspekte: [{ code, hkb, note, fb }], gesamt: { name, note },
+         * fbSpalte }.
+         */
+        function berichtLesen(d) {
+          var t = d.querySelector("table.user-grade");
+          if (!t) throw new Error("Moodle zeigt hier keinen Notenbericht. Bist du im Zeugnisbuch eingeschrieben?");
+          var name = [].slice.call(d.querySelectorAll("h2")).filter(function (h) {
+            return !h.classList.contains("sr-only") && !h.closest(".popover-region, .drawer, nav") && h.textContent.trim();
+          })[0];
+          var kurs = d.querySelector(".page-header-headings, .page-context-header");
+          var res = {
+            name: name ? name.textContent.trim() : "",
+            kurs: kurs ? kurs.textContent.trim() : "",
+            aspekte: [],
+            gesamt: null,
+            fbSpalte: !!t.querySelector("th.column-feedback, td.column-feedback"),
+          };
+          [].slice.call(t.querySelectorAll("tbody tr")).forEach(function (r) {
+            var n = r.querySelector(".column-itemname"),
+              g = r.querySelector("td.column-grade");
+            if (!n || !g) return;
+            var titel = n.textContent.replace(/\s+/g, " ").trim(),
+              fb = r.querySelector("td.column-feedback"),
+              m = /(HKB_([A-Z]{1,2})_([A-Z0-9]{2,6}))/.exec(titel);
+            if (m)
+              res.aspekte.push({
+                code: m[1],
+                hkb: m[2],
+                kurz: m[3],
+                note: zahl(g.textContent),
+                fb: fb ? fb.textContent.replace(/\s+/g, " ").trim() : "",
+              });
+            else if (/HKB [A-Z]{1,2} gesamt/.test(titel))
+              res.gesamt = { name: (/HKB [A-Z]{1,2}/.exec(titel) || [""])[0], note: zahl(g.textContent) };
+          });
+          return res;
+        }
+
+        /** Stand aus den Feedbacks: jüngstes Datum und ob alle Teilnoten definitiv sind. */
+        function stand(aspekte) {
+          var mit = aspekte.filter(function (a) {
+              return a.note != null;
+            }),
+            daten = [],
+            definitiv = mit.length > 0;
+          mit.forEach(function (a) {
+            var m = /Stand (\d{2})\.(\d{2})\.(\d{4})(?: (vorläufig|definitiv))?/.exec(a.fb);
+            if (m) daten.push(m[3] + m[2] + m[1]);
+            if (!m || m[4] !== "definitiv") definitiv = false;
+          });
+          daten.sort();
+          var j = daten.pop();
+          return { definitiv: definitiv, datum: j ? j.slice(6) + "." + j.slice(4, 6) + "." + j.slice(0, 4) : "" };
+        }
+
+        /** Zeichnet Kennzahlen und Tabelle. */
+        function zeigen(b) {
+          var gezeigt = b.aspekte.filter(function (a) {
+              return a.note != null;
+            }),
+            st = stand(b.aspekte),
+            g = b.gesamt && b.gesamt.note,
+            hkb = (b.gesamt && b.gesamt.name) || "HKB",
+            frei = gezeigt.reduce(function (s, a) {
+              return s + ((ASPEKTE[a.kurz] || {}).gewicht || 0);
+            }, 0);
+          $("#titel").textContent = b.name ? "Meine Noten: " + b.name : "Meine Noten";
+          $("#kursname").textContent = b.kurs;
+          $("#zahlen").innerHTML =
+            '<li class="' +
+            (g != null && g < KNAPP ? "rot" : "") +
+            '"><b>' +
+            (g != null ? g.toFixed(2) : "–") +
+            "</b><span>" +
+            esc(hkb) +
+            (g != null && g < KNAPP ? ", knapp" : "") +
+            "</span></li>" +
+            "<li><b>" +
+            gezeigt.length +
+            " / " +
+            b.aspekte.length +
+            "</b><span>Teilnoten da</span></li>" +
+            '<li class="orange"><b>' +
+            (st.definitiv ? "definitiv" : "vorläufig") +
+            "</b><span>" +
+            (st.datum ? "Stand " + st.datum : "noch kein Stand") +
+            "</span></li>";
+          if (!b.aspekte.length) {
+            meldung("Im Zeugnisbuch sind für diese Person noch keine Bewertungsaspekte sichtbar.");
+            $("#tabelle").hidden = true;
+            return;
+          }
+          var h =
+            "<table><caption>" +
+            esc(hkb) +
+            ": Teilnoten</caption><thead><tr>" +
+            '<th scope="col">Bewertungsaspekt</th><th scope="col" class="zahl">Gewichtung</th>' +
+            '<th scope="col" class="zahl">Note</th><th scope="col">Feedback</th></tr></thead><tbody>';
+          b.aspekte.forEach(function (a) {
+            var info = ASPEKTE[a.kurz] || {},
+              offen = a.note == null;
+            h +=
+              (offen ? '<tr class="offen">' : "<tr>") +
+              '<th scope="row">' +
+              esc(a.code) +
+              (info.name ? ": " + esc(info.name) : "") +
+              '</th><td class="zahl">' +
+              (info.gewicht ? info.gewicht + " %" : "–") +
+              '</td><td class="zahl' +
+              (offen ? "" : " note") +
+              '">' +
+              (offen ? "–" : a.note.toFixed(2)) +
+              "</td><td>" +
+              (offen ? "noch keine Note" : esc(a.fb) || "kein Feedback") +
+              "</td></tr>";
+          });
+          h +=
+            '</tbody><tfoot><tr><th scope="row">' +
+            esc(hkb) +
+            " (bisher)</th>" +
+            '<td class="zahl">' +
+            (frei ? "aus " + frei + " %" : "") +
+            '</td><td class="zahl note' +
+            (g != null && g < KNAPP ? " knapp" : "") +
+            '">' +
+            (g != null ? g.toFixed(2) : "–") +
+            "</td><td>" +
+            (g != null && g < KNAPP ? '<span class="knapp">knapp</span>: ' : "") +
+            "vom Zeugnisbuch gerechnet, nur aus vorhandenen Teilnoten</td></tr></tfoot></table>";
+          $("#tabelle").innerHTML = h;
+          $("#tabelle").hidden = false;
+          meldung(
+            st.definitiv
+              ? "Alle vorhandenen Teilnoten sind definitiv."
+              : "Noten während des Semesters sind vorläufig. Definitiv sind sie nach der Freigabe am Semesterende.",
+          );
+          if (!b.fbSpalte)
+            meldung(
+              "Das Feedback ist im Zeugnisbuch noch nicht sichtbar geschaltet. Die Noten stimmen trotzdem.",
+              false,
+            );
+          $("#fuss").textContent =
+            "Gewichte " +
+            hkb +
+            ": " +
+            Object.keys(ASPEKTE)
+              .map(function (k) {
+                return (ASPEKTE[k].name || k) + " " + ASPEKTE[k].gewicht + " %";
+              })
+              .join(", ") +
+            ". Fragen zur Note? Wende dich an deine Lehrperson.";
+        }
+        /** Zeigt eine Meldung über der Tabelle (fehler = rot). */
+        function meldung(t, fehler) {
+          var s = $("#status");
+          s.textContent = t;
+          s.classList.toggle("fehler", !!fehler);
+        }
+
+        /**
+         * Personen im Kurs, nur für Lehrpersonen: aus dem Bewerterbericht, den nur sie öffnen dürfen.
+         * Bei Lernenden verweigert Moodle die Seite; dann gibt es keine Auswahl.
+         */
+        async function personenHolen() {
+          try {
+            var d = await hole("/grade/report/grader/index.php?id=" + encodeURIComponent(kursId()));
+            return [].slice.call(d.querySelectorAll("tr[data-uid]")).map(function (r) {
+              var n = r.querySelector("th");
+              var name = n ? n.textContent.replace(/\s+/g, " ").trim().split(" Zellaktionen")[0].split(" Cell actions")[0] : "";
+              return { id: r.getAttribute("data-uid"), name: name || r.getAttribute("data-uid") };
+            });
+          } catch (e) {
+            return [];
+          }
+        }
+        /** Lädt den Bericht (für Lehrpersonen auf Wunsch einer bestimmten Person). */
+        async function laden(userid) {
+          try {
+            meldung("Lade Noten …");
+            var d = await hole(
+              "/grade/report/user/index.php?id=" + encodeURIComponent(kursId()) + (userid ? "&userid=" + encodeURIComponent(userid) : ""),
+            );
+            zeigen(berichtLesen(d));
+          } catch (e) {
+            meldung(e.message, true);
+          }
+        }
+        $("#person").addEventListener("change", function () {
+          laden(this.value);
+        });
+        window.__meineNoten = { berichtLesen: berichtLesen, stand: stand, zeigen: zeigen, ASPEKTE: ASPEKTE };
+        /** Start: Lehrpersonen wählen eine Person, Lernende sehen sich selbst. */
+        async function start() {
+          var p = await personenHolen();
+          if (p.length) {
+            $("#person").innerHTML = p
+              .map(function (x) {
+                return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>";
+              })
+              .join("");
+            $("#lp").hidden = false;
+            return laden(p[0].id);
+          }
+          return laden("");
+        }
+        if (!window.__meineNotenTest) start();
+      })();
+    </script>
+  </body>
+</html>

@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: 20
       - name: HTML gültig
-        run: npx --yes html-validate@8 KN-Notenuebersicht.html
+        run: npx --yes html-validate@8 KN-Notenuebersicht.html zeugnisbuch/Meine-Noten.html
       - name: Skript ohne Syntaxfehler
         run: |
           node -e "const s=require('fs').readFileSync('KN-Notenuebersicht.html','utf8');new Function(s.split('<script>')[1].split('</script>')[0]);console.log('ok')"
@@ -24,7 +24,7 @@ jobs:
           npm test
       - name: Kein Mittelpunkt
         run: |
-          if grep -n $'·' KN-Notenuebersicht.html; then echo "Mittelpunkt gefunden"; exit 1; fi
+          if grep -n $'·' KN-Notenuebersicht.html zeugnisbuch/Meine-Noten.html; then echo "Mittelpunkt gefunden"; exit 1; fi
       - name: Version im Tool und im CHANGELOG gleich
         run: |
           v=$(grep -oP 'KN_VERSION = "\K[0-9.]+' KN-Notenuebersicht.html)
