@@ -9,6 +9,15 @@ pg.on('dialog', lambda d: (msgs.append('JSDIALOG '+d.message[:200]), d.accept())
 netz=[]; pg.on('response', lambda r: netz.append(f"{r.status} {r.request.method} {r.url}" + (f" <- {r.request.redirected_from.url}" if r.request.redirected_from else "")))
 for u in ['/course/view.php?id=2','/grade/report/grader/index.php?id=2','/grade/export/txt/index.php?id=2','/group/overview.php?id=2','/mod/quiz/index.php?id=2']:
     pg.goto(B+u, timeout=180000)
+# Das Test-Moodle verliert nach dem Aufwärmen manchmal die Anmeldung (nur in der Testumgebung beobachtet).
+# Dann einmal neu anmelden und es sichtbar im Protokoll vermerken.
+pg.goto(B+'/my/')
+if '/login/' in pg.url:
+    print('HINWEIS: Anmeldung nach dem Aufwärmen verloren, neu angemeldet')
+    ctx.close(); ctx,pg=login(b,'lp','Sim-Lehrperson-1!')
+    pg.on('pageerror',lambda e: msgs.append('PAGEERROR '+str(e)))
+    pg.on('dialog', lambda d: (msgs.append('JSDIALOG '+d.message[:200]), d.accept()))
+    pg.on('response', lambda r: netz.append(f"{r.status} {r.request.method} {r.url}" + (f" <- {r.request.redirected_from.url}" if r.request.redirected_from else "")))
 pg.goto(B+'/kn/KN-Notenuebersicht.html'); pg.wait_for_timeout(1500)
 pg.fill('#inKz','GRIA'); pg.click('#bKzOk'); pg.wait_for_timeout(500)
 pg.click('#bDdOhne'); pg.wait_for_timeout(500)
